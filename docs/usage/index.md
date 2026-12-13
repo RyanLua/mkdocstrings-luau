@@ -22,7 +22,7 @@ plugins:
 
 With the Luau handler installed and configured as default handler,
 you can inject documentation for a class, function, property, or other Moonwave object
-with *mkdocstrings*' autodoc syntax, in your Markdown pages:
+with *mkdocstrings*' [autodoc syntax], in your Markdown pages:
 
 ```md
 ::: Vector3
