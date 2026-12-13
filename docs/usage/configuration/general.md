@@ -81,6 +81,7 @@ end
 ## `show_labels`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to show labels next to the heading:
 `deprecated`, `private`, `unreleased`, `ignored`,
@@ -121,6 +122,7 @@ plugins:
 ## `doc_comment_section_style`
 
 - **:octicons-package-24: Type [`str`][] :material-equal: `"table"`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 The style used to render doc comment sections such as parameters, returns, errors, and fields.
 Accepted values are `table` and `list`.

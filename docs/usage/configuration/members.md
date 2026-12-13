@@ -8,6 +8,7 @@ even when it would be hidden on the class page.
 ## `show_category_heading`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to show a heading for each non-empty group:
 Properties, Events, Types, Functions, and Methods.
@@ -31,21 +32,21 @@ plugins:
     type: preview
 
 //// tab | With category headings
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
-<h2>Properties</h2>
-<h3><code>X</code></h3>
+<h3>Properties</h3>
+<h4><code>X</code></h4>
 <p>Description of the property.</p>
-<h2>Functions</h2>
-<h3><code>new</code></h3>
+<h3>Functions</h3>
+<h4><code>new</code></h4>
 <p>Description of the function.</p>
-<h2>Methods</h2>
-<h3><code>dot</code></h3>
+<h3>Methods</h3>
+<h4><code>dot</code></h4>
 <p>Description of the method.</p>
 ////
 
 //// tab | Without category headings
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>X</code></h2>
 <p>Description of the property.</p>
@@ -60,6 +61,7 @@ plugins:
 ## `event_types`
 
 - **:octicons-package-24: Type [`list`][][`str`][] :material-equal: `["BindableEvent", "RBXScriptSignal", "Signal"]`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Moonwave does not have an `@event` tag.
 Properties are rendered under **Events** when their type contains one of these names,
@@ -87,24 +89,24 @@ plugins:
     type: preview
 
 //// tab | With matching `event_types`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
-<h2>Properties</h2>
-<h3><code>X</code></h3>
+<h3>Properties</h3>
+<h4><code>X</code></h4>
 <p>Description of the property.</p>
-<h2>Events</h2>
-<h3><code>Changed</code></h3>
+<h3>Events</h3>
+<h4><code>Changed</code></h4>
 <p><code>RBXScriptSignal</code></p>
 <p>Description of the event.</p>
 ////
 
 //// tab | With `event_types: []`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
-<h2>Properties</h2>
-<h3><code>X</code></h3>
+<h3>Properties</h3>
+<h4><code>X</code></h4>
 <p>Description of the property.</p>
-<h3><code>Changed</code></h3>
+<h4><code>Changed</code></h4>
 <p><code>RBXScriptSignal</code></p>
 <p>Description of the property.</p>
 ////
@@ -114,6 +116,7 @@ plugins:
 ## `summary`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to render a summary table of the visible members before their full documentation.
 
@@ -136,7 +139,7 @@ plugins:
     type: preview
 
 //// tab | With summary
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <p><span class="doc-section-title">Summary</span></p>
 <table>
@@ -149,28 +152,28 @@ plugins:
     <tr><td><code>dot</code></td><td><code>method</code></td><td>Description of the method.</td></tr>
   </tbody>
 </table>
-<h2>Properties</h2>
-<h3><code>X</code></h3>
+<h3>Properties</h3>
+<h4><code>X</code></h4>
 <p>Description of the property.</p>
-<h2>Functions</h2>
-<h3><code>new</code></h3>
+<h3>Functions</h3>
+<h4><code>new</code></h4>
 <p>Description of the function.</p>
-<h2>Methods</h2>
-<h3><code>dot</code></h3>
+<h3>Methods</h3>
+<h4><code>dot</code></h4>
 <p>Description of the method.</p>
 ////
 
 //// tab | Without summary
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
-<h2>Properties</h2>
-<h3><code>X</code></h3>
+<h3>Properties</h3>
+<h4><code>X</code></h4>
 <p>Description of the property.</p>
-<h2>Functions</h2>
-<h3><code>new</code></h3>
+<h3>Functions</h3>
+<h4><code>new</code></h4>
 <p>Description of the function.</p>
-<h2>Methods</h2>
-<h3><code>dot</code></h3>
+<h3>Methods</h3>
+<h4><code>dot</code></h4>
 <p>Description of the method.</p>
 ////
 ///
@@ -179,6 +182,7 @@ plugins:
 ## `show_private`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `False`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to include members marked with Moonwave's `@private` tag.
 
@@ -201,14 +205,14 @@ plugins:
     type: preview
 
 //// tab | Without private members
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
 ////
 
 //// tab | With private members
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>_internal</code></h2>
 <p>Description of the private function.</p>
@@ -221,6 +225,7 @@ plugins:
 ## `show_unreleased`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `False`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to include members marked with `@unreleased`.
 
@@ -243,14 +248,14 @@ plugins:
     type: preview
 
 //// tab | Without unreleased members
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
 ////
 
 //// tab | With unreleased members
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
@@ -263,6 +268,7 @@ plugins:
 ## `show_ignored`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `False`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to include members marked with `@ignore`.
 
@@ -285,14 +291,14 @@ plugins:
     type: preview
 
 //// tab | Without ignored members
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
 ////
 
 //// tab | With ignored members
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
@@ -305,6 +311,7 @@ plugins:
 ## `members`
 
 - **:octicons-package-24: Type [`list`][][`str`][] | `None` :material-equal: `None`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 A list of member names to render.
 `None` or `true` means every member that passes the visibility flags and [`filters`][option-filters].
@@ -334,7 +341,7 @@ plugins:
     type: preview
 
 //// tab | With `members: null` (default)
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>X</code></h2>
 <p>Description of the property.</p>
@@ -345,12 +352,12 @@ plugins:
 ////
 
 //// tab | With `members: false` or `members: []`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 ////
 
 //// tab | With `members: [new, dot]`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
@@ -363,6 +370,7 @@ plugins:
 ## `filters`
 
 - **:octicons-package-24: Type [`list`][][`str`][] :material-equal: `[]`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 A list of regular expressions used to filter members based on their names.
 A filter starting with `!` will exclude matching objects instead of including them.
@@ -389,7 +397,7 @@ plugins:
     type: preview
 
 //// tab | With `filters: []`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>X</code></h2>
 <p>Description of the property.</p>
@@ -400,7 +408,7 @@ plugins:
 ////
 
 //// tab | With `filters: ["!^_"]`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>X</code></h2>
 <p>Description of the property.</p>
@@ -409,7 +417,7 @@ plugins:
 ////
 
 //// tab | With `filters: ["new"]`
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
@@ -420,6 +428,7 @@ plugins:
 ## `members_order`
 
 - **:octicons-package-24: Type [`str`][] :material-equal: `"source"`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 The order in which members are rendered.
 Accepted values are:
@@ -446,7 +455,7 @@ plugins:
     type: preview
 
 //// tab | With source order
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>new</code></h2>
 <p>Description of the function.</p>
@@ -457,7 +466,7 @@ plugins:
 ////
 
 //// tab | With alphabetical order
-<h1><code>Vector3</code></h1>
+<h2><code>Vector3</code></h2>
 <p>Description of the class.</p>
 <h2><code>Cross</code></h2>
 <p>Description of the method.</p>

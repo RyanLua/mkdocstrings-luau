@@ -1,6 +1,6 @@
 # Signatures options
 
-[](){#option-show_signature}
+[](){ #option-show_signature }
 ## `show_signature`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
@@ -43,6 +43,7 @@ plugins:
 ## `separate_signature`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `False`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to put the signature below the heading instead of inside it.
 When enabled, the heading shows the object name and the signature is rendered in a separate code block.
@@ -85,6 +86,7 @@ Vector3:dot(other: Vector3): number
 ## `signature_crossrefs`
 
 - **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
+<!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Whether to render cross-references for types in parameter, return, error, and field tables,
 and on the type line under each property.
