@@ -32,3 +32,4 @@ in the following pages:
     (or sidebar, depending on the theme used)
 - [Members options](members.md): options related to filtering or ordering members
     in the generated documentation
+- [Signature options](signatures.md): options related to signatures and type annotations

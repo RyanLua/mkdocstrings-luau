@@ -26,6 +26,7 @@ nav:
     - General: usage/configuration/general.md
     - Headings: usage/configuration/headings.md
     - Members: usage/configuration/members.md
+    - Signatures: usage/configuration/signatures.md
   - Customization: usage/customization.md
 - API reference: reference/api.md
 - Development:
@@ -84,6 +85,7 @@ markdown_extensions:
 - callouts
 - footnotes
 - pymdownx.blocks.admonition
+- pymdownx.blocks.details
 - pymdownx.blocks.tab:
     alternate_style: true
     slugify: !!python/object/apply:pymdownx.slugs.slugify
