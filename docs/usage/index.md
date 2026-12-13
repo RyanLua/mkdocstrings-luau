@@ -208,6 +208,7 @@ in the following pages:
     (or sidebar, depending on the theme used)
 - [Members options](configuration/members.md): options related to filtering or ordering members
     in the generated documentation
+- [Signature options](configuration/signatures.md): options related to signatures and type annotations
 
 ## Recommended settings
 
@@ -233,8 +234,6 @@ If you're in a hurry, here is the configuration we recommend for the Luau handle
 
           # GENERAL ----------------------------------------------------------------
           show_source: true
-          show_signature: true
-          signature_crossrefs: true
           show_labels: true
           doc_comment_section_style: table
 
@@ -250,6 +249,11 @@ If you're in a hurry, here is the configuration we recommend for the Luau handle
           summary: true
           show_private: false
           members_order: source
+
+          # SIGNATURES -------------------------------------------------------------
+          show_signature: true
+          signature_crossrefs: true
+          separate_signature: false
 ```
 
 ## Not handled yet
