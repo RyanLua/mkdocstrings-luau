@@ -77,79 +77,6 @@ end
 ////
 ///
 
-[](){ #option-show_signature }
-## `show_signature`
-
-- **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
-
-Show a Luau signature for functions, properties, and types.
-Methods use `:`, static functions use `.`, and a parameter documented as `name?` is rendered as an optional type.
-
-```yaml title="in mkdocs.yml (global configuration)"
-plugins:
-- mkdocstrings:
-    handlers:
-      luau:
-        options:
-          show_signature: true
-```
-
-```md title="or in docs/some_page.md (local configuration)"
-::: Vector3.dot
-    options:
-      show_signature: false
-```
-
-[](){ #option-separate_signature }
-## `separate_signature`
-
-- **:octicons-package-24: Type [`bool`][] :material-equal: `False`{ title="default value" }**
-
-Whether to put the signature below the heading instead of inside it.
-When enabled, the heading shows the object name and the signature is rendered in a separate code block.
-
-```yaml title="in mkdocs.yml (global configuration)"
-plugins:
-- mkdocstrings:
-    handlers:
-      luau:
-        options:
-          separate_signature: false
-```
-
-```md title="or in docs/some_page.md (local configuration)"
-::: Vector3.dot
-    options:
-      separate_signature: true
-```
-
-[](){ #option-signature_crossrefs }
-## `signature_crossrefs`
-
-- **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
-
-Whether to render cross-references for types in parameter, return, error, and field tables,
-and on the type line under each property.
-
-A type that names a documented object points at that object.
-A type declared with `@external` points at that URL, including builtins such as `boolean` and `string` when you declare them.
-Builtins without an `@external` entry stay as plain type text.
-
-```yaml title="in mkdocs.yml (global configuration)"
-plugins:
-- mkdocstrings:
-    handlers:
-      luau:
-        options:
-          signature_crossrefs: true
-```
-
-```md title="or in docs/some_page.md (local configuration)"
-::: Vector3.dot
-    options:
-      signature_crossrefs: false
-```
-
 [](){ #option-show_labels }
 ## `show_labels`
 
@@ -173,6 +100,22 @@ plugins:
     options:
       show_labels: false
 ```
+
+/// admonition | Preview
+    type: preview
+
+//// tab | With labels
+<h2><code>lerp</code></h2>
+<small><code>deprecated</code></small>
+<small><code>unreleased</code></small>
+<p>Description of the method.</p>
+////
+
+//// tab | Without labels
+<h2><code>lerp</code></h2>
+<p>Description of the method.</p>
+////
+///
 
 [](){ #option-doc_comment_section_style }
 ## `doc_comment_section_style`
@@ -200,3 +143,31 @@ plugins:
     options:
       doc_comment_section_style: list
 ```
+
+/// admonition | Preview
+    type: preview
+
+//// tab | Table
+**Parameters:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `other` | `Vector3` | The other vector. |
+
+**Returns:**
+
+| Type | Description |
+| --- | --- |
+| `number` | The dot product. |
+////
+
+//// tab | List
+**Parameters:**
+
+- `other` (`Vector3`) — The other vector.
+
+**Returns:**
+
+- `number` — The dot product.
+////
+///
