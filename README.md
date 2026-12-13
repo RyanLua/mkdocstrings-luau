@@ -8,9 +8,9 @@
 [![documentation](https://img.shields.io/badge/docs-mkdocs-708FCC.svg?style=flat)](https://ryanlua.github.io/mkdocstrings-luau/)
 [![pypi version](https://img.shields.io/pypi/v/mkdocstrings-luau.svg)](https://pypi.org/project/mkdocstrings-luau/)
 
-<!-- --8<-- [end:header] -->
-
 ---
+
+<!-- --8<-- [end:header] -->
 
 <img src="docs/logo.svg" width="100%">
 
@@ -53,7 +53,6 @@ pip install mkdocstrings-luau
   of Contents (especially nice with the Material theme). Cross-reference objects with the classic Markdown syntax:
   `[this object][Class.member]` or Moonwave-style `[Class:method]`.
 
-- **Source code display:** *mkdocstrings* can add a collapsible section with the highlighted declaration source
-  for the Luau object.
+- **Source locations:** each object can show the `path:line` where it is declared.
 
 <!-- --8<-- [end:footer] -->
