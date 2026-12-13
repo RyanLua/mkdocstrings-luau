@@ -14,7 +14,7 @@
 
 <img src="docs/logo.svg" width="100%">
 
-A Luau handler for mkdocstrings.
+*mkdocstrings-luau* allows you to automatically generate API documentation from Luau source code and [Moonwave](https://eryn.io/moonwave/) style doc comments on [Material for MkDocs](https://squidfunk.github.io/mkdocs-material) and [Zensical](https://zensical.org/) sites.
 
 <!-- --8<-- [start:install] -->
 
