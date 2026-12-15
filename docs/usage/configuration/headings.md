@@ -324,7 +324,7 @@ More text.
 [](){ #option-show_root_full_path }
 ## `show_root_full_path`
 
-- **:octicons-package-24: Type [`bool`][] :material-equal: `True`{ title="default value" }**
+- **:octicons-package-24: Type [`bool`][] :material-equal: `False`{ title="default value" }**
 <!-- - **:octicons-project-template-24: Template :material-null:** (N/A) -->
 
 Show the full path for the root object heading
