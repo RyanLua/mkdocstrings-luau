@@ -23,10 +23,10 @@ nav:
   - usage/index.md
   - Configuration:
     - usage/configuration/index.md
-    - Sources: usage/configuration/sources.md
     - General: usage/configuration/general.md
     - Headings: usage/configuration/headings.md
     - Members: usage/configuration/members.md
+    - Signatures: usage/configuration/signatures.md
   - Customization: usage/customization.md
 - API reference: reference/api.md
 - Development:
@@ -62,12 +62,15 @@ theme:
       name: Switch to light mode
   - media: "(prefers-color-scheme: light)"
     scheme: default
+    primary: teal
+    accent: purple
     toggle:
       icon: material/weather-sunny
       name: Switch to dark mode
   - media: "(prefers-color-scheme: dark)"
     scheme: slate
     primary: black
+    accent: lime
     toggle:
       icon: material/weather-night
       name: Switch to system preference
@@ -77,11 +80,13 @@ extra_css:
 - css/mkdocstrings.css
 
 markdown_extensions:
+- abbr
 - attr_list
 - admonition
 - callouts
 - footnotes
 - pymdownx.blocks.admonition
+- pymdownx.blocks.details
 - pymdownx.blocks.tab:
     alternate_style: true
     slugify: !!python/object/apply:pymdownx.slugs.slugify
@@ -92,6 +97,7 @@ markdown_extensions:
     emoji_generator: !!python/name:material.extensions.emoji.to_svg
 - pymdownx.magiclink
 - pymdownx.snippets:
+    auto_append: [docs/.glossary.md]
     base_path: [!relative $config_dir]
     check_paths: true
 - pymdownx.superfences
@@ -113,6 +119,12 @@ plugins:
 - coverage
 - mkdocstrings:
     handlers:
+      luau:
+        options:
+          heading_level: 1
+          show_root_heading: true
+          show_symbol_type_heading: true
+          show_symbol_type_toc: true
       python:
         inventories:
         - https://docs.python.org/3/objects.inv

@@ -91,7 +91,7 @@ class LuauInputOptions:
         bool,
         _Field(
             group="headings",
-            description="Show the symbol type in headings (e.g. mod, class, meth, func and attr).",
+            description="Show the symbol type in headings (e.g. class, function, method, property, event, type).",
         ),
     ] = False
 
@@ -99,7 +99,7 @@ class LuauInputOptions:
         bool,
         _Field(
             group="headings",
-            description="Show the symbol type in the Table of Contents (e.g. mod, class, methd, func and attr).",
+            description="Show the symbol type in the Table of Contents (e.g. class, function, method, property, event, type).",
         ),
     ] = False
 
@@ -155,7 +155,7 @@ class LuauInputOptions:
         bool,
         _Field(
             group="general",
-            description="Show the source location, and the declaration when the file can be read.",
+            description="Show the source location (path and line) of the object.",
         ),
     ] = True
 
@@ -266,7 +266,7 @@ class LuauInputOptions:
         ),
     ] = "source"
 
-    docstring_section_style: Annotated[
+    doc_comment_section_style: Annotated[
         Literal["table", "list"],
         _Field(
             group="general",
@@ -279,22 +279,10 @@ class LuauInputOptions:
         """Coerce data."""
         if "members" in data:
             members = data["members"]
-            if members is True or members is None:
+            if members is True:
                 data["members"] = None
             elif members is False:
                 data["members"] = []
-            elif isinstance(members, str):
-                data["members"] = [members]
-        if "filters" in data and isinstance(data["filters"], str):
-            data["filters"] = [data["filters"]]
-        if "event_types" in data and isinstance(data["event_types"], str):
-            data["event_types"] = [data["event_types"]]
-        order = data.get("members_order", "source")
-        if order not in {"alphabetical", "source"}:
-            raise ValueError(f"members_order must be 'alphabetical' or 'source', not {order!r}")
-        style = data.get("docstring_section_style", "table")
-        if style not in {"table", "list"}:
-            raise ValueError(f"docstring_section_style must be 'table' or 'list', not {style!r}")
         return data
 
     @classmethod
@@ -335,11 +323,6 @@ class _Inventory:
 class LuauInputConfig:
     """Luau handler configuration."""
 
-    extractor: Annotated[
-        str,
-        _Field(description="Path or name of the `moonwave-extractor` executable."),
-    ] = "moonwave-extractor"
-
     paths: Annotated[
         list[str],
         _Field(description="Luau files or directories passed to `moonwave-extractor extract`."),
@@ -348,11 +331,6 @@ class LuauInputConfig:
     json: Annotated[
         str,
         _Field(description="Path to pre-generated Moonwave JSON. When set, the extractor is not run."),
-    ] = ""
-
-    base: Annotated[
-        str,
-        _Field(description="`--base` directory for the extractor. Source paths in the JSON are relative to it."),
     ] = ""
 
     inventories: Annotated[
@@ -392,13 +370,7 @@ class LuauConfig(LuauInputConfig):  # type: ignore[override,unused-ignore]
     def coerce(cls, **data: Any) -> MutableMapping[str, Any]:
         """Coerce data."""
         if "inventories" in data:
-            inventories = []
-            for item in data["inventories"]:
-                if isinstance(item, str):
-                    inventories.append(_Inventory(url=item))
-                elif isinstance(item, _Inventory):
-                    inventories.append(item)
-                else:
-                    inventories.append(_Inventory(**item))
-            data["inventories"] = inventories
+            data["inventories"] = [
+                _Inventory(url=item) if isinstance(item, str) else _Inventory(**item) for item in data["inventories"]
+            ]
         return super().coerce(**data)

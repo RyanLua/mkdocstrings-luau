@@ -1,13 +1,15 @@
-/* Keep descriptions beside names in tables and lists. */
+/* Avoid breaking parameter names, etc. in table cells. */
+.doc-contents td code {
+  word-break: normal !important;
+}
+
+/* No line break before first paragraph of Moonwave description prose. */
 .doc-md-description,
-.doc-md-description > p:first-child {
+.doc-md-description>p:first-child {
   display: inline;
 }
 
-.doc-section-title {
-  font-weight: bold;
-}
-
+/* Max width for doc comment section tables (parameters, returns, etc.). */
 .doc .md-typeset__table,
 .doc .md-typeset__table table {
   display: table !important;
@@ -18,40 +20,43 @@
   display: table-row;
 }
 
-.doc-contents td code {
-  word-break: normal !important;
+/* Backward-compatibility: doc comment section titles in bold. */
+.doc-section-title {
+  font-weight: bold;
 }
 
-/* Symbol chips in headings and the table of contents. */
-:root,
+/* Symbols in Navigation and ToC. */
+:root, :host,
 [data-md-color-scheme="default"] {
-  --doc-symbol-class-fg-color: #0550ae;
-  --doc-symbol-function-fg-color: #8250df;
-  --doc-symbol-method-fg-color: #8250df;
-  --doc-symbol-property-fg-color: #953800;
-  --doc-symbol-event-fg-color: #0a7f4f;
-  --doc-symbol-type-fg-color: #0550ae;
-  --doc-symbol-class-bg-color: #0550ae1a;
-  --doc-symbol-function-bg-color: #8250df1a;
-  --doc-symbol-method-bg-color: #8250df1a;
-  --doc-symbol-property-bg-color: #9538001a;
-  --doc-symbol-event-bg-color: #0a7f4f1a;
-  --doc-symbol-type-bg-color: #0550ae1a;
+  --doc-symbol-luau-class-fg-color: #0550ae;
+  --doc-symbol-luau-function-fg-color: #8250df;
+  --doc-symbol-luau-method-fg-color: #8250df;
+  --doc-symbol-luau-property-fg-color: #953800;
+  --doc-symbol-luau-event-fg-color: #0a7f4f;
+  --doc-symbol-luau-type-fg-color: #0550ae;
+
+  --doc-symbol-luau-class-bg-color: #0550ae1a;
+  --doc-symbol-luau-function-bg-color: #8250df1a;
+  --doc-symbol-luau-method-bg-color: #8250df1a;
+  --doc-symbol-luau-property-bg-color: #9538001a;
+  --doc-symbol-luau-event-bg-color: #0a7f4f1a;
+  --doc-symbol-luau-type-bg-color: #0550ae1a;
 }
 
 [data-md-color-scheme="slate"] {
-  --doc-symbol-class-fg-color: #79c0ff;
-  --doc-symbol-function-fg-color: #d2a8ff;
-  --doc-symbol-method-fg-color: #d2a8ff;
-  --doc-symbol-property-fg-color: #ffa657;
-  --doc-symbol-event-fg-color: #7ee787;
-  --doc-symbol-type-fg-color: #79c0ff;
-  --doc-symbol-class-bg-color: #79c0ff1a;
-  --doc-symbol-function-bg-color: #d2a8ff1a;
-  --doc-symbol-method-bg-color: #d2a8ff1a;
-  --doc-symbol-property-bg-color: #ffa6571a;
-  --doc-symbol-event-bg-color: #7ee7871a;
-  --doc-symbol-type-bg-color: #79c0ff1a;
+  --doc-symbol-luau-class-fg-color: #79c0ff;
+  --doc-symbol-luau-function-fg-color: #d2a8ff;
+  --doc-symbol-luau-method-fg-color: #d2a8ff;
+  --doc-symbol-luau-property-fg-color: #ffa657;
+  --doc-symbol-luau-event-fg-color: #7ee787;
+  --doc-symbol-luau-type-fg-color: #79c0ff;
+
+  --doc-symbol-luau-class-bg-color: #79c0ff1a;
+  --doc-symbol-luau-function-bg-color: #d2a8ff1a;
+  --doc-symbol-luau-method-bg-color: #d2a8ff1a;
+  --doc-symbol-luau-property-bg-color: #ffa6571a;
+  --doc-symbol-luau-event-bg-color: #7ee7871a;
+  --doc-symbol-luau-type-bg-color: #79c0ff1a;
 }
 
 code.doc-symbol {
@@ -61,37 +66,56 @@ code.doc-symbol {
   font-weight: bold;
 }
 
-code.doc-symbol-class { color: var(--doc-symbol-class-fg-color); background-color: var(--doc-symbol-class-bg-color); }
-code.doc-symbol-class::after { content: "class"; }
-code.doc-symbol-function { color: var(--doc-symbol-function-fg-color); background-color: var(--doc-symbol-function-bg-color); }
-code.doc-symbol-function::after { content: "func"; }
-code.doc-symbol-method { color: var(--doc-symbol-method-fg-color); background-color: var(--doc-symbol-method-bg-color); }
-code.doc-symbol-method::after { content: "meth"; }
-code.doc-symbol-property { color: var(--doc-symbol-property-fg-color); background-color: var(--doc-symbol-property-bg-color); }
-code.doc-symbol-property::after { content: "prop"; }
-code.doc-symbol-event { color: var(--doc-symbol-event-fg-color); background-color: var(--doc-symbol-event-bg-color); }
-code.doc-symbol-event::after { content: "event"; }
-code.doc-symbol-type { color: var(--doc-symbol-type-fg-color); background-color: var(--doc-symbol-type-bg-color); }
-code.doc-symbol-type::after { content: "type"; }
-
-:root {
-  --md-admonition-icon--mkdocstrings-source: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.22 4.97a.75.75 0 0 1 1.06 0l6.5 6.5a.75.75 0 0 1 0 1.06l-6.5 6.5a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734L21.19 12l-5.97-5.97a.75.75 0 0 1 0-1.06m-6.44 0a.75.75 0 0 1 0 1.06L2.81 12l5.97 5.97a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-6.5-6.5a.75.75 0 0 1 0-1.06l6.5-6.5a.75.75 0 0 1 1.06 0"/></svg>');
+code.doc-symbol-luau-class {
+  color: var(--doc-symbol-luau-class-fg-color);
+  background-color: var(--doc-symbol-luau-class-bg-color);
 }
 
-.md-typeset .admonition.mkdocstrings-source,
-.md-typeset details.mkdocstrings-source {
-  border: none;
-  padding: 0;
+code.doc-symbol-luau-class::after {
+  content: "class";
 }
 
-.md-typeset .mkdocstrings-source > .admonition-title,
-.md-typeset .mkdocstrings-source > summary {
-  background-color: inherit;
+code.doc-symbol-luau-function {
+  color: var(--doc-symbol-luau-function-fg-color);
+  background-color: var(--doc-symbol-luau-function-bg-color);
 }
 
-.md-typeset .mkdocstrings-source > .admonition-title::before,
-.md-typeset .mkdocstrings-source > summary::before {
-  background-color: var(--md-default-fg-color);
-  -webkit-mask-image: var(--md-admonition-icon--mkdocstrings-source);
-  mask-image: var(--md-admonition-icon--mkdocstrings-source);
+code.doc-symbol-luau-function::after {
+  content: "function";
+}
+
+code.doc-symbol-luau-method {
+  color: var(--doc-symbol-luau-method-fg-color);
+  background-color: var(--doc-symbol-luau-method-bg-color);
+}
+
+code.doc-symbol-luau-method::after {
+  content: "method";
+}
+
+code.doc-symbol-luau-property {
+  color: var(--doc-symbol-luau-property-fg-color);
+  background-color: var(--doc-symbol-luau-property-bg-color);
+}
+
+code.doc-symbol-luau-property::after {
+  content: "property";
+}
+
+code.doc-symbol-luau-event {
+  color: var(--doc-symbol-luau-event-fg-color);
+  background-color: var(--doc-symbol-luau-event-bg-color);
+}
+
+code.doc-symbol-luau-event::after {
+  content: "event";
+}
+
+code.doc-symbol-luau-type {
+  color: var(--doc-symbol-luau-type-fg-color);
+  background-color: var(--doc-symbol-luau-type-bg-color);
+}
+
+code.doc-symbol-luau-type::after {
+  content: "type";
 }
